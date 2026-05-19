@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluestock - Market Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Bluestock</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">IPO</a>
+      <a href="#" class="active">Markets</a>
+      <a href="#">Learn</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Market Dashboard</h1>
+    <p class="page-subtitle">Live indices and top stocks from NSE and BSE.</p>
+    <p class="last-updated" id="last-updated">Fetching data...</p>
+
+    <div class="top-bar">
+      <span class="market-badge" id="market-badge">Checking...</span>
+      <button class="refresh-btn" id="refresh-btn" onclick="loadDashboard()">Refresh</button>
+    </div>
+
+    <!-- Top stocks cards (large-cap NSE) -->
+    <div class="section-title" style="margin-bottom:14px">Large Cap Stocks (NSE)</div>
+    <div class="index-grid" id="index-grid">
+      <p class="loading-msg">Loading stocks...</p>
+    </div>
+
+    <div class="section-title">Top Gainers</div>
+    <div id="gainers-container"></div>
+
+    <div class="section-title">Top Losers</div>
+    <div id="losers-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data sourced from NSE India. Prices may be delayed by 15-20 minutes.</p>
+    <p style="margin-top:4px">&copy; 2026 Bluestock Fintech. For informational purposes only.</p>
+  </footer>
+
+  <!-- Load JS files in order -->
+  <script src="js/marketService.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
